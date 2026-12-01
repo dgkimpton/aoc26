@@ -1,4 +1,15 @@
 use itertools::*;
+use shared::Pipe;
+
+struct Record {
+    id: i64,
+    count: usize,
+}
+impl Record {
+    fn new((id, count): (i64, usize)) -> Self {
+        Self { id, count }
+    }
+}
 
 pub fn aoc_algo(is_part_2: bool, input: &str) -> i64 {
     input
@@ -7,14 +18,13 @@ pub fn aoc_algo(is_part_2: bool, input: &str) -> i64 {
         .map(Result::unwrap)
         .counts_with_hasher(fxhash::FxBuildHasher::new())
         .into_iter()
+        .map(Record::new)
         .k_largest_by(3, |a, b| {
-            let count_a = a.1;
-            let count_b = b.1;
-
-            let result = count_a.cmp(&count_b);
-            if is_part_2 { result.reverse() } else { result }
+            a.count
+                .cmp(&b.count)
+                .pipe_if(is_part_2, |order| order.reverse())
         })
-        .map(|(id, _)| id)
+        .map(|r| r.id)
         .product()
 }
 
@@ -23,11 +33,6 @@ pub fn aoc_algo(is_part_2: bool, input: &str) -> i64 {
  * for performance comparison
  */
 pub fn aoc_algo_mk(is_part_2: bool, input: &str) -> i64 {
-    struct Record {
-        id: i64,
-        count: usize,
-    }
-
     let mut values = input
         .lines()
         .map(str::parse)
@@ -38,10 +43,7 @@ pub fn aoc_algo_mk(is_part_2: bool, input: &str) -> i64 {
 
     let mut counts = values
         .chunk_by(|a, b| a == b)
-        .map(|c| Record {
-            id: c[0],
-            count: c.len(),
-        })
+        .map(|c| Record::new((c[0], c.len())))
         .collect::<Vec<_>>();
 
     counts.sort_unstable_by_key(|r| r.count);

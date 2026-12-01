@@ -16,3 +16,15 @@ pub fn data_folder(relative_path: &str) -> PathBuf {
         .join("input")
         .join(relative_path)
 }
+
+pub trait Pipe {
+    #[inline(always)]
+    fn pipe_if(self, cond: bool, func: impl FnOnce(Self) -> Self) -> Self
+    where
+        Self: Sized,
+    {
+        if cond { func(self) } else { self }
+    }
+}
+
+impl<T: ?Sized> Pipe for T {}

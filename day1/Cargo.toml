@@ -19,6 +19,7 @@ harness = false
 thiserror.workspace = true
 tokio.workspace = true
 itertools.workspace = true
+fxhash.workspace = true
 shared = { path = "../shared" }
 
 [dev-dependencies]

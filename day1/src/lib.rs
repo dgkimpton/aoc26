@@ -5,17 +5,14 @@ pub fn aoc_algo(is_part_2: bool, input: &str) -> i64 {
         .lines()
         .map(str::parse::<i64>)
         .map(Result::unwrap)
-        .counts()
+        .counts_with_hasher(fxhash::FxBuildHasher::new())
         .into_iter()
         .k_largest_by(3, |a, b| {
             let count_a = a.1;
             let count_b = b.1;
 
-            if is_part_2 {
-                count_b.cmp(&count_a)
-            } else {
-                count_a.cmp(&count_b)
-            }
+            let result = count_a.cmp(&count_b);
+            if is_part_2 { result.reverse() } else { result }
         })
         .map(|(id, _)| id)
         .product()

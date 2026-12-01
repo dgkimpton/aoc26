@@ -1,5 +1,6 @@
 use itertools::*;
-use std::path::PathBuf;
+use std::{cmp::Ordering, path::PathBuf};
+use tokio::fs::read_to_string;
 
 #[tokio::main]
 async fn main() {
@@ -9,23 +10,13 @@ async fn main() {
 
 async fn aoc_main(relative_file: &str, is_part_2: bool) -> i64 {
     let input_file = data_folder(relative_file);
-    let input = tokio::fs::read_to_string(&input_file)
-        .await
-        .expect(&format!("input must exist in {input_file:?}"));
 
-    input
-        .lines()
-        .into_iter()
-        .map(str::parse::<i64>)
-        .map(|v| v.expect("each value should be a number"))
-        .counts_by(|id| id)
-        .into_iter()
-        .sorted_by(|(_, count_a), (_, count_b)| match count_b.cmp(&count_a) {
-            order if is_part_2 => order.reverse(),
-            order => order,
-        })
-        .take(3)
-        .fold(1, |acc, (id, _)| acc * id)
+    aoc_algo(
+        is_part_2,
+        read_to_string(&input_file)
+            .await
+            .expect(&format!("input must exist in {input_file:?}")),
+    )
 }
 
 fn data_folder(relative_path: &str) -> PathBuf {
@@ -34,6 +25,24 @@ fn data_folder(relative_path: &str) -> PathBuf {
         .expect("can find the workspace")
         .join("input")
         .join(relative_path)
+}
+
+fn aoc_algo(is_part_2: bool, input: String) -> i64 {
+    input
+        .lines()
+        .map(str::parse::<i64>)
+        .map(Result::unwrap)
+        .counts()
+        .into_iter()
+        .k_largest_by(3, |a, b| {
+            if is_part_2 {
+                b.1.cmp(&a.1)
+            } else {
+                a.1.cmp(&b.1)
+            }
+        })
+        .map(|(id, _)| id)
+        .product()
 }
 
 #[cfg(test)]

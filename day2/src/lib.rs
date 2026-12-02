@@ -61,12 +61,6 @@ pub fn aoc_algo(is_part_2: bool, program: &str) -> i64 {
     }
 }
 
-/*
-//         let [reds, oranges, yellows, greens, blues, violets] = buckets;
- * r  rvgyyyoooo
- *    654
- */
-
 #[cfg(test)]
 mod tests {
     use super::*;

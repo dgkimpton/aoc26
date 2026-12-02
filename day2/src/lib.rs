@@ -13,6 +13,8 @@ const DISTANCES: [[i64; 6]; 6] = [
 ];
 
 pub fn aoc_algo(is_part_2: bool, program: &str) -> i64 {
+    let is_part_1 = !is_part_2;
+
     // Note: zed auto inserts a newline so have to trim
     let program = program
         .trim()
@@ -20,30 +22,80 @@ pub fn aoc_algo(is_part_2: bool, program: &str) -> i64 {
         .map(|b| (b - b'b') as usize)
         .map(|o| INDECIES[o] - 1);
 
-    if is_part_2 {
-        let program = program.collect::<Vec<_>>();
-
-        calculate_distance(
-            program
-                .iter()
-                .filter(|f| **f == 0)
-                .chain(program.iter().filter(|f| **f == 5))
-                .chain(program.iter().filter(|f| **f == 4))
-                .chain(program.iter().filter(|f| **f == 3))
-                .chain(program.iter().filter(|f| **f == 2))
-                .chain(program.iter().filter(|f| **f == 1))
-                .cloned()
-                .into_iter(),
-        )
+    if is_part_1 {
+        program
+            .fold((0, 0), |acc, w| (w, acc.1 + DISTANCES[acc.0][w]))
+            .1
     } else {
-        calculate_distance(program)
-    }
-}
+        let mut buckets = [0, 0, 0, 0, 0, 0];
+        program.for_each(|v| buckets[v] += 1);
 
-fn calculate_distance<'a>(program: impl Iterator<Item = usize>) -> i64 {
-    program
-        .fold((0, 0), |acc, w| (w, acc.1 + DISTANCES[acc.0][w]))
-        .1
+        let [reds, oranges, yellows, greens, blues, violets] = buckets;
+
+        let mut distance = reds * 6
+            + if violets > 0 {
+                5
+            } else if blues > 0 {
+                4
+            } else if greens > 0 {
+                3
+            } else if yellows > 0 {
+                2
+            } else if oranges > 0 {
+                1
+            } else {
+                0
+            };
+
+        if violets > 0 {
+            distance += (violets - 1) * 6
+                + if blues > 0 {
+                    5
+                } else if greens > 0 {
+                    4
+                } else if yellows > 0 {
+                    3
+                } else if oranges > 0 {
+                    2
+                } else {
+                    0
+                };
+        }
+
+        if blues > 0 {
+            distance += (blues - 1) * 6
+                + if greens > 0 {
+                    5
+                } else if yellows > 0 {
+                    4
+                } else if oranges > 0 {
+                    3
+                } else {
+                    0
+                };
+        }
+
+        if greens > 0 {
+            distance += (greens - 1) * 6
+                + if yellows > 0 {
+                    5
+                } else if oranges > 0 {
+                    4
+                } else {
+                    0
+                };
+        }
+
+        if yellows > 0 {
+            distance += (yellows - 1) * 6 + if oranges > 0 { 5 } else { 0 };
+        }
+
+        if oranges > 0 {
+            distance += (oranges - 1) * 6;
+        }
+
+        distance
+    }
 }
 
 #[cfg(test)]

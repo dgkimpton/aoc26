@@ -110,4 +110,9 @@ mod tests {
     fn vvvvvv() {
         assert_eq!(35, aoc_algo(false, "vvvvvv"))
     }
+
+    #[tokio::test]
+    async fn day2_part1() {
+        assert_eq!(3577, shared::aoc_main("day2", false, aoc_algo).await)
+    }
 }

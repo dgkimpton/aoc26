@@ -1,41 +1,40 @@
-fn idx(b: u8) -> usize {
-    match b {
-        b'r' => 0,
-        b'o' => 1,
-        b'y' => 2,
-        b'g' => 3,
-        b'b' => 4,
-        b'v' => 5,
-        _ => panic!("unexpected value for waypoint {}", b as char),
+const INDECIES: [usize; 24] = [
+    // c, d, e, f, g, h, i, j, k, l, m, n, o, p, q, r, s, t, u, v, w, x, y
+    5, 0, 0, 0, 0, 4, 0, 0, 0, 0, 0, 0, 0, 2, 0, 0, 1, 0, 0, 0, 6, 0, 0, 3,
+];
+
+const DISTANCES: [[i64; 6]; 6] = [
+    [6, 1, 2, 3, 4, 5],
+    [5, 6, 1, 2, 3, 4],
+    [4, 5, 6, 1, 2, 3],
+    [3, 4, 5, 6, 1, 2],
+    [2, 3, 4, 5, 6, 1],
+    [1, 2, 3, 4, 5, 6],
+];
+
+const MAX_DISTANCE: [i64; 6] = [1, 6, 5, 4, 3, 2];
+
+pub fn aoc_algo(is_part_2: bool, program: &str) -> i64 {
+    // Note: zed auto inserts a newline so have to trim
+    let program = program
+        .trim()
+        .bytes()
+        .map(|b| (b - b'b') as usize)
+        .map(|o| INDECIES[o] - 1);
+
+    if is_part_2 {
+        let mut sortable = program.collect::<Vec<usize>>();
+        sortable.sort_by_key(|k| MAX_DISTANCE[*k]);
+        calculate_distance(sortable.into_iter())
+    } else {
+        calculate_distance(program)
     }
 }
 
-pub fn aoc_algo(is_part_2: bool, program: &str) -> i64 {
-    const DISTANCES: [[i64; 6]; 6] = [
-        [6, 1, 2, 3, 4, 5],
-        [5, 6, 1, 2, 3, 4],
-        [4, 5, 6, 1, 2, 3],
-        [3, 4, 5, 6, 1, 2],
-        [2, 3, 4, 5, 6, 1],
-        [1, 2, 3, 4, 5, 6],
-    ];
-
-    let mut program = program.trim().bytes().map(idx).collect::<Vec<_>>(); // zed auto inserts a newline
-
-    if is_part_2 {
-        const MAX_DISTANCE: [i64; 6] = [1, 6, 5, 4, 3, 2];
-        program.sort_by_key(|k| MAX_DISTANCE[*k]);
-    }
-
-    let mut current = 0;
-    let mut distance_traveled = 0;
-
-    for waypoint in program {
-        distance_traveled += DISTANCES[current][waypoint];
-        current = waypoint;
-    }
-
-    distance_traveled
+fn calculate_distance(program: impl Iterator<Item = usize>) -> i64 {
+    program
+        .fold((0, 0), |acc, w| (w, acc.1 + DISTANCES[acc.0][w]))
+        .1
 }
 
 #[cfg(test)]

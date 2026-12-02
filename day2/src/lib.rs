@@ -30,73 +30,42 @@ pub fn aoc_algo(is_part_2: bool, program: &str) -> i64 {
         let mut buckets = [0, 0, 0, 0, 0, 0];
         program.for_each(|v| buckets[v] += 1);
 
-        let [reds, oranges, yellows, greens, blues, violets] = buckets;
+        let mut distance = 0;
+        let mut adjustment = 0;
+        let mut count = 6;
 
-        let mut distance = reds * 6
-            + if violets > 0 {
-                5
-            } else if blues > 0 {
-                4
-            } else if greens > 0 {
-                3
-            } else if yellows > 0 {
-                2
-            } else if oranges > 0 {
-                1
+        for j in [0, 5, 4, 3, 2, 1] {
+            count -= 1;
+
+            if buckets[j] > 0 {
+                distance += (buckets[j] - adjustment) * 6;
+                adjustment = 1; // starts at zero because of the initial 6
             } else {
-                0
+                adjustment = 1;
+                continue;
             };
 
-        if violets > 0 {
-            distance += (violets - 1) * 6
-                + if blues > 0 {
-                    5
-                } else if greens > 0 {
-                    4
-                } else if yellows > 0 {
-                    3
-                } else if oranges > 0 {
-                    2
-                } else {
-                    0
-                };
-        }
-
-        if blues > 0 {
-            distance += (blues - 1) * 6
-                + if greens > 0 {
-                    5
-                } else if yellows > 0 {
-                    4
-                } else if oranges > 0 {
-                    3
-                } else {
-                    0
-                };
-        }
-
-        if greens > 0 {
-            distance += (greens - 1) * 6
-                + if yellows > 0 {
-                    5
-                } else if oranges > 0 {
-                    4
-                } else {
-                    0
-                };
-        }
-
-        if yellows > 0 {
-            distance += (yellows - 1) * 6 + if oranges > 0 { 5 } else { 0 };
-        }
-
-        if oranges > 0 {
-            distance += (oranges - 1) * 6;
+            let mut idx = count;
+            let mut add = 5;
+            while idx > 0 {
+                if buckets[idx] > 0 {
+                    distance += add;
+                    break;
+                }
+                add -= 1;
+                idx -= 1;
+            }
         }
 
         distance
     }
 }
+
+/*
+//         let [reds, oranges, yellows, greens, blues, violets] = buckets;
+ * r  rvgyyyoooo
+ *    654
+ */
 
 #[cfg(test)]
 mod tests {

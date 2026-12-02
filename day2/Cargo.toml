@@ -4,21 +4,16 @@ version = "0.1.0"
 edition = "2024"
 
 [lib]
-name = "day"
+name = "day2"
 path = "src/lib.rs"
 
 [[bin]]
-name = "aoc"
+name = "aoc2"
 path = "src/bin/main.rs"
 
 [[bench]]
 name = "speed_test"
 harness = false
-
-[profile.bench]
-opt-level = 3
-lto = "fat"
-codegen-units = 1
 
 [dependencies]
 thiserror.workspace = true

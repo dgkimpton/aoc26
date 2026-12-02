@@ -17,3 +17,9 @@ fxhash = {version = "0.2" }
 mockall = { version="0.15" }
 subtest = { version="1.0" }
 criterion = { version="0.8" , features=["async_tokio"]}
+
+
+[profile.bench]
+opt-level = 3
+lto = "fat"
+codegen-units = 1

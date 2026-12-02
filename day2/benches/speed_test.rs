@@ -11,11 +11,18 @@ fn criterion_benchmark(c: &mut Criterion) {
 
     let mut group = c.benchmark_group("AOC");
 
-    group.bench_function("Day2", |b| {
+    group.bench_function("Day2 Part 1", |b| {
         b.iter(|| {
             day2::aoc_algo(false, std::hint::black_box(&input));
         })
     });
+
+    group.bench_function("Day2 Part 2", |b| {
+        b.iter(|| {
+            day2::aoc_algo(true, std::hint::black_box(&input));
+        })
+    });
+
     group.finish();
 }
 

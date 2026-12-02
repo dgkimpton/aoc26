@@ -212,6 +212,20 @@ dependencies = [
 ]
 
 [[package]]
+name = "day2"
+version = "0.1.0"
+dependencies = [
+ "criterion",
+ "fxhash",
+ "itertools 0.15.0",
+ "mockall",
+ "shared",
+ "subtest",
+ "thiserror",
+ "tokio",
+]
+
+[[package]]
 name = "downcast"
 version = "0.11.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"

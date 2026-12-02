@@ -57,3 +57,55 @@ pub fn aoc_algo_mk(is_part_2: bool, input: &str) -> i64 {
     .map(|c| c.id)
     .product()
 }
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use shared::aoc_main;
+
+    #[tokio::test]
+    async fn sample1() {
+        assert_eq!(186276, aoc_main("day1-sample", false, aoc_algo).await)
+    }
+
+    #[tokio::test]
+    async fn day1_1() {
+        assert_eq!(261880080, aoc_main("day1", false, aoc_algo).await)
+    }
+
+    #[tokio::test]
+    async fn sample2() {
+        assert_eq!(193050, aoc_main("day1-sample", true, aoc_algo).await)
+    }
+
+    #[tokio::test]
+    async fn day1_2() {
+        assert_eq!(80366627, aoc_main("day1", true, aoc_algo).await)
+    }
+}
+
+#[cfg(test)]
+mod tests_aoc_algo_michelkraemer {
+    use super::*;
+    use shared::aoc_main;
+
+    #[tokio::test]
+    async fn sample1() {
+        assert_eq!(186276, aoc_main("day1-sample", false, aoc_algo_mk).await)
+    }
+
+    #[tokio::test]
+    async fn day1_1() {
+        assert_eq!(261880080, aoc_main("day1", false, aoc_algo_mk).await)
+    }
+
+    #[tokio::test]
+    async fn sample2() {
+        assert_eq!(193050, aoc_main("day1-sample", true, aoc_algo_mk).await)
+    }
+
+    #[tokio::test]
+    async fn day1_2() {
+        assert_eq!(80366627, aoc_main("day1", true, aoc_algo_mk).await)
+    }
+}

@@ -1,6 +1,6 @@
 [workspace]
 resolver = "2"
-members=["day1", "shared"]
+members=["day1", "day2", "shared"]
 
 [workspace.dependencies]
 thiserror = { version="2.0" }

@@ -1,6 +1,10 @@
 use std::path::PathBuf;
 use tokio::fs::read_to_string;
 
+pub async fn aoc_main(relative_file: &str, is_part_2: bool, algo: fn(bool, &str) -> i64) -> i64 {
+    algo(is_part_2, &read_input_string(relative_file).await)
+}
+
 pub async fn read_input_string(relative_path: &str) -> String {
     let input_file = data_folder(relative_path);
 

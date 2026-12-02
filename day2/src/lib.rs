@@ -12,8 +12,6 @@ const DISTANCES: [[i64; 6]; 6] = [
     [1, 2, 3, 4, 5, 6],
 ];
 
-const MAX_DISTANCE: [i64; 6] = [1, 6, 5, 4, 3, 2];
-
 pub fn aoc_algo(is_part_2: bool, program: &str) -> i64 {
     // Note: zed auto inserts a newline so have to trim
     let program = program
@@ -23,15 +21,26 @@ pub fn aoc_algo(is_part_2: bool, program: &str) -> i64 {
         .map(|o| INDECIES[o] - 1);
 
     if is_part_2 {
-        let mut sortable = program.collect::<Vec<usize>>();
-        sortable.sort_by_key(|k| MAX_DISTANCE[*k]);
-        calculate_distance(sortable.into_iter())
+        let program = program.collect::<Vec<_>>();
+
+        calculate_distance(
+            program
+                .iter()
+                .filter(|f| **f == 0)
+                .chain(program.iter().filter(|f| **f == 5))
+                .chain(program.iter().filter(|f| **f == 4))
+                .chain(program.iter().filter(|f| **f == 3))
+                .chain(program.iter().filter(|f| **f == 2))
+                .chain(program.iter().filter(|f| **f == 1))
+                .cloned()
+                .into_iter(),
+        )
     } else {
         calculate_distance(program)
     }
 }
 
-fn calculate_distance(program: impl Iterator<Item = usize>) -> i64 {
+fn calculate_distance<'a>(program: impl Iterator<Item = usize>) -> i64 {
     program
         .fold((0, 0), |acc, w| (w, acc.1 + DISTANCES[acc.0][w]))
         .1

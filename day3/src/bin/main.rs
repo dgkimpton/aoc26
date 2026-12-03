@@ -6,6 +6,6 @@ async fn main() {
     );
     println!(
         "result 2 = {}",
-        shared::aoc_main("day3", false, day3::aoc_algo).await
+        shared::aoc_main("day3", true, day3::aoc_algo).await
     );
 }

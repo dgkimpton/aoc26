@@ -1,0 +1,28 @@
+[package]
+name = "day3"
+version = "0.1.0"
+edition = "2024"
+
+[lib]
+name = "day3"
+path = "src/lib.rs"
+
+[[bin]]
+name = "aoc3"
+path = "src/bin/main.rs"
+
+[[bench]]
+name = "speed_test"
+harness = false
+
+[dependencies]
+thiserror.workspace = true
+tokio.workspace = true
+itertools.workspace = true
+fxhash.workspace = true
+shared = { path = "../shared" }
+
+[dev-dependencies]
+mockall.workspace = true
+subtest.workspace = true
+criterion.workspace = true

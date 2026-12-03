@@ -32,3 +32,24 @@ pub trait Pipe {
 }
 
 impl<T: ?Sized> Pipe for T {}
+
+pub trait IteratorExtensions: Iterator + Sized {
+    fn reject(self, mut predicate: impl FnMut(&Self::Item) -> bool) -> impl Iterator {
+        self.filter(move |line| !predicate(line))
+    }
+}
+
+impl<I: Iterator> IteratorExtensions for I {}
+
+pub trait RefIteratorExtensions<'a, TItem: ?Sized + 'a>:
+    Iterator<Item = &'a TItem> + Sized
+{
+    fn reject_ref(
+        self,
+        mut predicate: impl FnMut(&'a TItem) -> bool,
+    ) -> impl Iterator<Item = &'a TItem> {
+        self.filter(move |&line| !predicate(line))
+    }
+}
+
+impl<'a, TItem: ?Sized + 'a, I: Iterator<Item = &'a TItem>> RefIteratorExtensions<'a, TItem> for I {}

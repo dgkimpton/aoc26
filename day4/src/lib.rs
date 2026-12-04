@@ -1,52 +1,68 @@
 use std::fmt::Display;
 
+use itertools::Itertools;
 use shared::RefIteratorExtensions;
 // red (r), orange (o), yellow (y), green (g), blue (b), and violet (v).
 // r,o,y,g,b,v
 // ? can be any
 
 pub fn aoc_algo(is_part_2: bool, input: &str) -> i64 {
-    let _is_part_1 = !is_part_2;
-    input
-        .lines()
-        .map(str::trim)
-        .reject_ref(str::is_empty)
-        .map(|code| -> i64 {
-            let code = Code::new(code);
+    let is_part_1 = !is_part_2;
 
-            let mut possible_codes: Vec<Code> = Vec::new();
-            possible_codes.push(Code::new(""));
+    if is_part_1 {
+        input
+            .lines()
+            .map(str::trim)
+            .into_iter()
+            .reject_ref(str::is_empty)
+            .map(process_code)
+            .sum()
+    } else {
+        process_code(
+            &input
+                .lines()
+                .map(str::trim)
+                .into_iter()
+                .reject_ref(str::is_empty)
+                .join(""),
+        )
+    }
+}
 
-            while possible_codes[0].len() < code.len() {
-                let idx = possible_codes[0].len();
+fn process_code(input: &str) -> i64 {
+    let code = Code::new(input);
 
-                let possible_instructions = match code.at(idx) {
-                    b'?' => b"roygbv".to_vec(),
-                    i => vec![i],
-                };
+    let mut possible_codes: Vec<Code> = Vec::new();
+    possible_codes.push(Code::new(""));
 
-                let mut next_codes = Vec::new();
+    while possible_codes[0].len() < code.len() {
+        let idx = possible_codes[0].len();
 
-                for instruction in possible_instructions {
-                    for old_candidate in possible_codes.clone() {
-                        // one of these is wasted
+        let possible_instructions = match code.at(idx) {
+            b'?' => b"roygbv".to_vec(),
+            i => vec![i],
+        };
 
-                        match test_candidate(&code, old_candidate, instruction) {
-                            Ok(matched) => {
-                                println!("found match : {matched}");
-                                return matched.len() as i64;
-                            }
-                            Err(candidate) => next_codes.push(candidate),
-                        }
+        let mut next_codes = Vec::new();
+
+        for instruction in possible_instructions {
+            for old_candidate in possible_codes.clone() {
+                // one of these is wasted
+
+                match test_candidate(&code, old_candidate, instruction) {
+                    Ok(matched) => {
+                        println!("found match : {matched}");
+                        return matched.len() as i64;
                     }
+                    Err(candidate) => next_codes.push(candidate),
                 }
-
-                possible_codes = next_codes;
             }
+        }
 
-            code.len() as i64
-        })
-        .sum()
+        possible_codes = next_codes;
+    }
+
+    code.len() as i64
 }
 
 fn test_candidate(code: &Code, candidate: Code, instruction: u8) -> Result<Code, Code> {
@@ -215,11 +231,11 @@ mod tests {
 
     #[tokio::test]
     async fn day4_part1() {
-        assert_eq!(-1, shared::aoc_main("day4", false, aoc_algo).await)
+        assert_eq!(8064, shared::aoc_main("day4", false, aoc_algo).await)
     }
 
-    //     #[tokio::test]
-    //     async fn day4_part2() {
-    //         assert_eq!(-1, shared::aoc_main("day4", false, aoc_algo).await)
-    //     }
+    #[tokio::test]
+    async fn day4_part2() {
+        assert_eq!(-1, shared::aoc_main("day4", true, aoc_algo).await)
+    }
 }

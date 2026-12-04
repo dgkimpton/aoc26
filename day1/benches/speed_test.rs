@@ -12,14 +12,17 @@ fn criterion_benchmark(c: &mut Criterion) {
     let mut group = c.benchmark_group("AOC");
     group.sample_size(500);
 
-    group.bench_function("WithHashSet", |b| {
+    group.bench_function("WithHashSet Part 1", |b| {
         b.iter(|| {
-            day::aoc_algo(false, std::hint::black_box(&input));
+            let result = day::aoc_algo(false, std::hint::black_box(&input));
+            assert_eq!(261880080, std::hint::black_box(result));
         })
     });
-    group.bench_function("Iteration", |b| {
+
+    group.bench_function("Iteration Part1", |b| {
         b.iter(|| {
-            day::aoc_algo_mk(false, std::hint::black_box(&input));
+            let result = day::aoc_algo_mk(false, std::hint::black_box(&input));
+            assert_eq!(261880080, std::hint::black_box(result));
         })
     });
     group.finish();

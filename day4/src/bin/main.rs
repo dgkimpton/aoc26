@@ -1,0 +1,11 @@
+#[tokio::main]
+async fn main() {
+    println!(
+        "result 1 = {}",
+        shared::aoc_main("day4", false, day4::aoc_algo).await
+    );
+    println!(
+        "result 2 = {}",
+        shared::aoc_main("day4", true, day4::aoc_algo).await
+    );
+}

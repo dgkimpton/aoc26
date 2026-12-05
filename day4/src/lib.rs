@@ -18,41 +18,40 @@ pub fn aoc_algo(is_part_2: bool, input: &str) -> i64 {
 }
 
 fn process_code(input: &[u8]) -> i64 {
-    let mut len = 1;
-    while len < input.len() {
-        let test = Code::new(&input[0..len]);
-        if test.can_generate(input) {
-            let mut ok_so_far = true;
-
-            for i in 0..test.len() {
-                let mut pattern = test.clone();
-                if pattern.at(i) != b'?' {
-                    continue;
-                }
-
-                let mut at_least_one_match = false;
-                for instruction in b"roygbv" {
-                    pattern.replace(i, *instruction);
-                    if pattern.can_generate(input) {
-                        at_least_one_match = true;
-                    }
-                }
-
-                ok_so_far &= at_least_one_match;
-
-                if !ok_so_far {
-                    break;
-                }
-            }
-
-            if ok_so_far == true {
-                return test.len() as i64;
-            }
+    for len in 1..input.len() {
+        let mut pattern = Code::new(&input[0..len]);
+        if pattern.can_generate(input) && valid_match_exists(&mut pattern, input) {
+            return pattern.len() as i64;
         }
-        len += 1;
     }
 
     input.len() as i64
+}
+
+fn valid_match_exists(pattern: &mut Code, test: &[u8]) -> bool {
+    for i in 0..pattern.len() {
+        if pattern.at(i) != b'?' {
+            continue;
+        }
+
+        if !can_pattern_match(pattern, i, test) {
+            return false;
+        }
+    }
+
+    true
+}
+
+fn can_pattern_match(pattern: &mut Code, index: usize, test: &[u8]) -> bool {
+    for instruction in b"roygbv" {
+        pattern.replace(index, *instruction);
+        if pattern.can_generate(test) {
+            pattern.replace(index, b'?');
+            return true;
+        }
+    }
+
+    false
 }
 
 #[derive(Debug, Clone)]

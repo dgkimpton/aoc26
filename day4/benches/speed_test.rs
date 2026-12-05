@@ -14,13 +14,13 @@ fn criterion_benchmark(c: &mut Criterion) {
     group.bench_function("Day4 Part 1", |b| {
         b.iter(|| {
             let result = day4::aoc_algo(false, std::hint::black_box(&input));
-            assert_eq!(0, std::hint::black_box(result));
+            assert_eq!(8064, std::hint::black_box(result));
         })
     });
     group.bench_function("Day4 Part 2", |b| {
         b.iter(|| {
             let result = day4::aoc_algo(true, std::hint::black_box(&input));
-            assert_eq!(0, std::hint::black_box(result));
+            assert_eq!(1640, std::hint::black_box(result));
         })
     });
 
